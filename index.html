@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda Oficial | NOVASTRUM</title>
+    <style>
+        :root {
+            --bg-color: #0b0b10;
+            --card-bg: #14141f;
+            --accent-color: #a855f7;
+            --accent-hover: #c084fc;
+            --text-color: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(180deg, #1e1b4b 0%, var(--bg-color) 100%);
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.8rem;
+            color: #ffffff;
+            text-shadow: 0 0 20px rgba(168, 85, 247, 0.6);
+            letter-spacing: 2px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-top: 40px;
+            margin-bottom: 10px;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 5px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 90%;
+            margin: 20px auto 40px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(168, 85, 247, 0.1);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+            box-shadow: 0 4px 25px rgba(168, 85, 247, 0.2);
+        }
+
+        .card h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.6rem;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #10b981;
+            margin: 15px 0;
+        }
+
+        .description {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .description ul {
+            padding-left: 20px;
+            margin: 5px 0;
+        }
+
+        .username-input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #374151;
+            background-color: #1f2937;
+            color: white;
+            font-size: 0.9rem;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .username-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 8px rgba(168, 85, 247, 0.5);
+        }
+
+        .buy-btn {
+            background-color: #5865F2; /* Color Blurple de Discord */
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s ease;
+            display: block;
+        }
+
+        .buy-btn:hover {
+            background-color: #4752C4;
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 20px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-align: center;
+            width: 100%;
+            background-color: #07070a;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>TIENDA DE NOVASTRUM</h1>
+        <p>Consigue los mejores rangos, llaves y ventajas exclusivas vía Discord</p>
+    </header>
+
+    <!-- ================= SECCIÓN DE KITS ================= -->
+    <h2 class="section-title">Kits Cósmicos</h2>
+    <div class="container">
+        
+        <!-- KIT 1: NEBULA -->
+        <div class="card">
+            <div>
+                <h3 style="color: #d8b4fe;">Kit Nebula</h3>
+                <div class="price">$3.00 USD</div>
+                <div class="description">
+                    ¡Tu primer paso en el espacio profundo!
+                    <ul>
+                        <li>Acceso al comando /kit nebula diario.</li>
+                        <li>Equipamiento de combate inicial balanceado.</li>
+                    </ul>
+                </div>
+            </div>
+            <input type="text" class="username-input" placeholder="Tu Nombre en Minecraft">
+            <a href="javascript:void(0);" onclick="enviarPedidoDiscord(this, 'Kit Nebula', '3.00')" class="buy-btn">Pedir por Discord</a>
+        </div>
+
+        <!-- KIT 2: ASTRO -->
+        <div class="card">
+            <div>
+                <h3 style="color: #67e8f9;">Kit Astro</h3>
+                <div class="price">$4.00 USD</div>
+                <div class="description">
+                    ¡Conviértete en un explorador estelar!
+                    <ul>
+                        <li>Acceso completo al comando /kit astro.</li>
+                        <li>Herramientas eficientes para recolección veloz.</li>
+                    </ul>
+                </div>
+            </div>
+            <input type="text" class="username-input" placeholder="Tu Nombre en Minecraft">
+            <a href="javascript:void(0);" onclick="enviarPedidoDiscord(this, 'Kit Astro', '4.00')" class="buy-btn">Pedir por Discord</a>
+        </div>
+
+        <!-- KIT 3: QUASAR -->
+        <div class="card">
+            <div>
+                <h3 style="color: #38bdf8;">Kit Quasar</h3>
+                <div class="price">$7.00 USD</div>
+                <div class="description">
+                    ¡Poder interestelar en tus manos!
+                    <ul>
+                        <li>Acceso ilimitado al comando /kit quasar.</li>
+                        <li>Armas potentes con encantamientos avanzados.</li>
+                    </ul>
+                </div>
+            </div>
+            <input type="text" class="username-input" placeholder="Tu Nombre en Minecraft">
+            <a href="javascript:void(0);" onclick="enviarPedidoDiscord(this, 'Kit Quasar', '7.00')" class="buy-btn">Pedir por Discord</a>
+        </div>
+
+        <!-- KIT 4: SUPERNOVA -->
+        <div class="card">
+            <div>
+                <h3 style="color: #f43f5e;">Kit SUPERNOVA</h3>
+                <div class="price">$10.00 USD</div>
+                <div class="description">
+                    ¡Una explosión de poder absoluto!
+                    <ul>
+                        <li>Acceso al comando /kit supernova.</li>
+                        <li>Armadura de alta protección y filo devastador.</li>
+                    </ul>
+                </div>
+            </div>
+            <input type="text" class="username-input" placeholder="Tu Nombre en Minecraft">
+            <a href="javascript:void(0);" onclick="enviarPedidoDiscord(this, 'Kit SUPERNOVA', '10.00')" class="buy-btn">Pedir por Discord</a>
+        </div>
+
+        <!-- KIT 5: SINGULARIDAD -->
+        <div class="card">
+            <div>
+                <h3 style="color: #ec4899;">Kit SINGULARIDAD</h3>
+                <div class="price">$14.00 USD</div>
+                <div class="description">
+                    ¡El kit definitivo donde las leyes de la física no aplican!
+                    <ul>
+                        <li>Acceso exclusivo al prestigioso /kit singularidad.</li>
+                        <li>El loot más roto y letal disponible en el servidor.</li>
+                    </ul>
+                </div>
+            </div>
+            <input type="text" class="username-input" placeholder="Tu Nombre en Minecraft">
+            <a href="javascript:void(0);" onclick="enviarPedidoDiscord(this, 'Kit SINGULARIDAD', '14.00')" class="buy-btn">Pedir por Discord</a>
+        </div>
+
+    </div>
+
+    <!-- ================= SECCIÓN DE LLAVES ================= -->
+    <h2 class="section-title">Llaves de Crates</h2>
+    <div class="container">
+
+        <!-- LLAVE 1: ESTELAR -->
+        <div class="card">
+            <div>
+                <h3 style="color: #fbbf24;">Llave Estelar</h3>
+                <p style="margin:0; color:var(--text-muted); font-size:0.9rem;">(Crate Común)</p>
+                <div class="price">$0.99 USD</div>
+                <div class="description">
+                    Pack de 3 llaves estelares virtuales o físicas.
+                    <ul>
+                        <li>Para abrir la Crate Común en el spawn.</li>
+                        <li>Contiene comida, bloques útiles y minerales básicos.</li>
+                    </ul>
+                </div>
+            </div>
+            <input type="text" class="username-input" placeholder="Tu Nombre en Minecraft">
+            <a href="javascript:void(0);" onclick="enviarPedidoDiscord(this, 'Llaves Estelares', '0.99')" class="buy-btn">Pedir por Discord</a>
+        </div>
+
+        <!-- LLAVE 2: CÓSMICA -->
+        <div class="card">
+            <div>
+                <h3 style="color: #c084fc;">Llave Cósmica</h3>
+                <p style="margin:0; color:var(--text-muted); font-size:0.9rem;">(Crate Épica)</p>
+                <div class="price">$1.99 USD</div>
+                <div class="description">
+                    Pack de 3 llaves cósmicas de alta calidad.
+                    <ul>
+                        <li>Para abrir la Crate Épica en el spawn.</li>
+                        <li>Contiene herramientas mejoradas y bloques de valor.</li>
+                    </ul>
+                </div>
+            </div>
+            <input type="text" class="username-input" placeholder="Tu Nombre en Minecraft">
+            <a href="javascript:void(0);" onclick="enviarPedidoDiscord(this, 'Llaves Cósmicas', '1.99')" class="buy-btn">Pedir por Discord</a>
+        </div>
+
+        <!-- LLAVE 3: GALÁCTICA -->
+        <div class="card">
+            <div>
+                <h3 style="color: #22d3ee;">Llave Galáctica</h3>
+                <p style="margin:0; color:var(--text-muted); font-size:0.9rem;">(Crate Legendaria)</p>
+                <div class="price">$3.50 USD</div>
+                <div class="description">
+                    Pack de 3 llaves galácticas legendarias.
+                    <ul>
+                        <li>Para abrir la Crate Legendaria en el spawn.</li>
+                        <li>Probabilidad de equipamiento VIP y encantamientos raros.</li>
+                    </ul>
+                </div>
+            </div>
+            <input type="text" class="username-input" placeholder="Tu Nombre en Minecraft">
+            <a href="javascript:void(0);" onclick="enviarPedidoDiscord(this, 'Llaves Galácticas', '3.50')" class="buy-btn">Pedir por Discord</a>
+        </div>
+
+        <!-- LLAVE 4: AGUJERO NEGRO -->
+        <div class="card">
+            <div>
+                <h3 style="color: #f43f5e;">Llave Agujero Negro</h3>
+                <p style="margin:0; color:var(--text-muted); font-size:0.9rem;">(Crate Suprema)</p>
+                <div class="price">$5.00 USD</div>
+                <div class="description">
+                    Pack de 2 llaves del Agujero Negro.
+                    <ul>
+                        <li>Para abrir la Crate Suprema en el spawn.</li>
+                        <li>El loot más roto y exclusivo de todo el servidor.</li>
+                    </ul>
+                </div>
+            </div>
+            <input type="text" class="username-input" placeholder="Tu Nombre en Minecraft">
+            <a href="javascript:void(0);" onclick="enviarPedidoDiscord(this, 'Llaves de Agujero Negro', '5.00')" class="buy-btn">Pedir por Discord</a>
+        </div>
+
+    </div>
+
+    <footer>
+        &copy; 2026 Tienda de NOVASTRUM. No estamos afiliados oficialmente con Mojang Studios.
+    </footer>
+
+    <!-- --- CÓDIGO DE REDIRECCIÓN CORREGIDO PARA CELULARES --- -->
+    <script>
+        function enviarPedidoDiscord(botonElemento, productoNombre, precio) {
+            const inputElemento = botonElemento.parentElement.querySelector('.username-input');
+            const nick = inputElemento.value.trim();
+
+            if (nick === "") {
+                alert("⚠️ Por favor, ingresa tu nombre de Minecraft antes de continuar.");
+                return false;
+            }
+
+            // Tu enlace permanente de Discord
+            const invitacionDiscord = "https://discord.gg/NxKBM8hrdP"; 
+
+            alert(`✨ ¡Perfecto, ${nick}! Te vamos a redirigir a nuestro Discord.\n\nCuando entres, ve al canal de compras o abre un ticket y solicita tu: "${productoNombre}".`);
+
+            // Redirección directa y limpia para saltarse las restricciones del visor del móvil
+            window.location.assign(invitacionDiscord);
+            
+            return false; 
+        }
+    </script>
+
+</body>
+</html>
